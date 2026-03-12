@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>IDR | Institute of Digital Risk</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--orange:#FF6B00;
+--black:#111;
+--light:#f6f6f6;
+--border:#e5e7eb;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Inter',sans-serif;
+background:white;
+color:#444;
+line-height:1.6;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+padding:0 25px;
+}
+
+section{
+padding:100px 0;
+}
+
+h1,h2,h3{
+font-family:'Outfit',sans-serif;
+color:#111;
+}
+
+.btn{
+background:var(--orange);
+color:white;
+padding:13px 28px;
+border-radius:6px;
+text-decoration:none;
+font-weight:600;
+display:inline-block;
+}
+
+.btn:hover{
+background:#e85f00;
+}
+
+header{
+position:fixed;
+top:0;
+width:100%;
+background:#111;
+border-bottom:1px solid #222;
+z-index:999;
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 0;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:12px;
+font-size:1.3rem;
+font-weight:700;
+text-decoration:none;
+color:white;
+}
+
+.logo img{
+height:36px;
+background:#222;
+padding:4px;
+border-radius:6px;
+}
+
+.nav-links{
+display:flex;
+gap:30px;
+list-style:none;
+}
+
+.nav-links a{
+text-decoration:none;
+color:#ddd;
+font-weight:500;
+}
+
+.nav-links a:hover{
+color:var(--orange);
+}
+
+.hero{
+padding-top:190px;
+text-align:center;
+background:linear-gradient(180deg,#111,#222);
+color:white;
+}
+
+.hero img{
+height:85px;
+margin-bottom:25px;
+}
+
+.hero h1{
+font-size:3rem;
+margin-bottom:20px;
+color:white;
+}
+
+.hero span{
+color:var(--orange);
+}
+
+.hero p{
+max-width:650px;
+margin:auto;
+margin-bottom:40px;
+font-size:1.15rem;
+color:#ccc;
+}
+
+.about-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:60px;
+align-items:center;
+}
+
+.about-image{
+background:var(--light);
+height:320px;
+border-radius:14px;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.about-image img{
+height:120px;
+}
+
+.tag{
+color:var(--orange);
+text-transform:uppercase;
+font-weight:700;
+font-size:.8rem;
+letter-spacing:2px;
+margin-bottom:15px;
+display:block;
+}
+
+.section-title{
+font-size:2.3rem;
+margin-bottom:20px;
+}
+
+.bg-light{
+background:var(--light);
+}
+
+.card-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+margin-top:50px;
+}
+
+.card{
+background:white;
+padding:40px;
+border-radius:12px;
+border:1px solid var(--border);
+text-align:center;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+border-color:var(--orange);
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.icon{
+width:55px;
+height:55px;
+background:var(--orange);
+border-radius:10px;
+margin:auto;
+margin-bottom:15px;
+}
+
+.pipeline{
+display:flex;
+justify-content:space-between;
+background:#111;
+color:white;
+padding:35px;
+border-radius:10px;
+margin-top:60px;
+}
+
+.step{
+flex:1;
+text-align:center;
+}
+
+.step strong{
+display:block;
+color:var(--orange);
+font-size:1.2rem;
+}
+
+.contact-card{
+display:grid;
+grid-template-columns:1fr 1.4fr;
+background:white;
+border-radius:14px;
+border:1px solid var(--border);
+overflow:hidden;
+margin-top:40px;
+}
+
+.contact-info{
+background:#111;
+color:white;
+padding:40px;
+}
+
+.contact-form{
+padding:40px;
+}
+
+input,textarea{
+width:100%;
+padding:10px;
+border:1px solid var(--border);
+border-radius:6px;
+margin-bottom:15px;
+}
+
+footer{
+padding:60px 0;
+border-top:1px solid var(--border);
+}
+
+.footer-row{
+display:flex;
+justify-content:space-between;
+font-size:.9rem;
+color:#888;
+}
+
+@media(max-width:900px){
+
+.nav-links{
+display:none;
+}
+
+.about-grid{
+grid-template-columns:1fr;
+}
+
+.pipeline{
+flex-direction:column;
+gap:20px;
+}
+
+.contact-card{
+grid-template-columns:1fr;
+}
+
+.hero h1{
+font-size:2.2rem;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="container">
+
+<nav>
+
+<a href="#" class="logo">
+<img src="logo-icon.png">
+IDR
+</a>
+
+<ul class="nav-links">
+<li><a href="#about">Institute</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#community">Community</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+<a href="#contact" class="btn">Join Now</a>
+
+</nav>
+
+</div>
+
+</header>
+
+<main>
+
+<section class="hero">
+
+<div class="container">
+
+<img src="logo-full.png">
+
+<h1>Advancing the Future of <span>Digital Risk</span></h1>
+
+<p>
+Industry-led training and deployment institute preparing professionals for cyber, digital and AI risk roles.
+</p>
+
+<a href="#services" class="btn">Explore Programs</a>
+
+</div>
+
+</section>
+
+
+<section id="about">
+
+<div class="container">
+
+<div class="about-grid">
+
+<div>
+
+<span class="tag">The Institute</span>
+
+<h2 class="section-title">Industry-Led Training & Deployment</h2>
+
+<p>
+The Institute of Digital Risk (IDR) prepares students and professionals for digital, cyber and technology risk roles in high-consequence industries.
+</p>
+
+<p style="margin-top:20px">
+Through partnerships with universities and industry organisations, IDR combines academic insight with real-world project deployment.
+</p>
+
+</div>
+
+<div class="about-image">
+
+<img src="logo-icon.png">
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section id="services" class="bg-light">
+
+<div class="container">
+
+<div style="text-align:center">
+
+<span class="tag">Core Model</span>
+
+<h2 class="section-title">Three Pillars</h2>
+
+</div>
+
+<div class="card-grid">
+
+<div class="card">
+
+<div class="icon"></div>
+
+<h3>Academy</h3>
+
+<p>
+Bootcamps and training programs preparing students and professionals for digital risk careers.
+</p>
+
+</div>
+
+<div class="card">
+
+<div class="icon"></div>
+
+<h3>Innovation</h3>
+
+<p>
+Developing AI governance models, cyber risk frameworks and future digital risk research.
+</p>
+
+</div>
+
+<div class="card">
+
+<div class="icon"></div>
+
+<h3>Advisory</h3>
+
+<p>
+Supporting organisations implementing frameworks such as NIST, ISO 27001 and NIS2.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="pipeline">
+
+<div class="step">
+<strong>TRAIN</strong>
+Talent Development
+</div>
+
+<div class="step">
+<strong>HIRE</strong>
+Industry Placement
+</div>
+
+<div class="step">
+<strong>INNOVATE</strong>
+Research
+</div>
+
+<div class="step">
+<strong>DEPLOY</strong>
+Enterprise Integration
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section id="community">
+
+<div class="container" style="text-align:center">
+
+<span class="tag">Community</span>
+
+<h2 class="section-title">Built for Practitioners</h2>
+
+<p style="max-width:700px;margin:auto">
+IDR supports students, early-career professionals and practitioners working in sectors such as financial services and critical infrastructure seeking expertise in cyber and digital risk.
+</p>
+
+</div>
+
+</section>
+
+
+<section id="contact" class="bg-light">
+
+<div class="container">
+
+<div class="contact-card">
+
+<div class="contact-info">
+
+<h2>Contact IDR</h2>
+
+<p style="margin:20px 0">
+Register interest for upcoming programs or industry collaboration.
+</p>
+
+<p><strong>Email:</strong> demo@idr-training.org</p>
+
+<p><strong>Location:</strong> London / Remote</p>
+
+</div>
+
+<div class="contact-form">
+
+<form>
+
+<input type="text" placeholder="Full Name" required>
+
+<input type="email" placeholder="Email Address" required>
+
+<textarea rows="4" placeholder="Message"></textarea>
+
+<button class="btn" style="width:100%">Submit Inquiry</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+
+<footer>
+
+<div class="container footer-row">
+
+<p>© 2026 Institute of Digital Risk</p>
+
+<p>Training • Innovation • Deployment</p>
+
+</div>
+
+</footer>
+
+</body>
+</html>
